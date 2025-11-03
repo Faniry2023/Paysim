@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PaySim</title>
+</head>
+<body>
+  <div class="container">
+    
+    <app-header></app-header>
+    <!-- Main -->
+    <div class="main">
+      
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <ul>
+          <li><a [ngClass]="{'active' : pageStore.page()==='compte'}" (click)="pageStore.setPageState('compte')">Compte</a></li>
+          <li><a [ngClass]="{'active' : pageStore.page()==='visa'}" (click)="pageStore.setPageState('visa')">
+            @if(utilisateur?.idCarte != null){
+              ma carte Visa 
+            }@else {Créer ma carte }
+          </a></li>
+          <li><a [ngClass]="{'active' : pageStore.page()==='num'}" (click)="pageStore.setPageState('num')">
+            @if(utilisateur?.idMobileMoney != null){
+              Mobile money
+            }@else {Créer numéro }
+          </a></li>
+          <li><a [ngClass]="{'active' : pageStore.page()==='url'}" (click)="pageStore.setPageState('url')">Nouveau projet</a></li>
+          <li><a [ngClass]="{'active' : pageStore.page()==='liste'}" (click)="pageStore.setPageState('liste')">Mes projet</a></li>
+          <li><a [ngClass]="{'active' : pageStore.page()==='doc'}" (click)="pageStore.setPageState('doc')">Documentation</a></li>
+        </ul>
+      </aside>
+      <main class="content">
+        @if(pageStore.page()==='compte'){ <app-compte></app-compte> }
+        @else if (pageStore.page()==='visa') { 
+          @if(utilisateur?.idCarte != null){
+            <app-visa></app-visa>
+          }@else {
+            <app-new (carteGenere)="onCarteGenere()"></app-new>
+          }
+        }
+        @else if (pageStore.page()==='num') { 
+          @if(utilisateur?.idMobileMoney != null){
+            <app-phone></app-phone>
+          }@else {
+            <app-new-phone></app-new-phone>
+          }
+        }
+        @else if (pageStore.page()==='liste') { <app-liste-url></app-liste-url> }
+        @else if (pageStore.page()==='doc') { <app-documentation></app-documentation> }
+        @else { <app-url></app-url> }
+      </main>
+    </div>
+  </div>
+</body>
+</html>

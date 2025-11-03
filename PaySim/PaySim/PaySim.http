@@ -1,0 +1,6 @@
+@PaySim_HostAddress = http://localhost:5167
+
+GET {{PaySim_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

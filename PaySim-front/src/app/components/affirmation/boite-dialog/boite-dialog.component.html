@@ -1,0 +1,12 @@
+<h2 mat-dialog-title>Confirmation</h2>
+<mat-dialog-content>
+    <p>Pour confirmer, veillez entrer votre mot de passe</p>
+    <mat-form-field>
+        <mat-label>Mot de passe</mat-label>
+        <input matInput type="password" [(ngModel)]="mdp"/>
+    </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions>
+    <button mat-stroked-button (click)="onNoClick()">Annuler</button>
+    <button mat-raised-button color="primary" [mat-dialog-close]="mdp" cdkFocusInitial>Confirmer</button>
+</mat-dialog-actions>

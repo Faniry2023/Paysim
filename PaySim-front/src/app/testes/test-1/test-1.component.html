@@ -1,0 +1,30 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <mat-form-field appearance="fill">
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email" type="email">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Mot de passe</mat-label>
+    <input matInput formControlName="mdp" type="password">
+  </mat-form-field>
+
+  <!-- Barre de progression du mot de passe -->
+  <div class="password-bar">
+    <div class="bar yellxow" [class.active]="hasLength"></div>
+    <div class="bar green" [class.active]="hasUpperLower"></div>
+    <div class="bar blue" [class.active]="hasNumber"></div>
+  </div>
+
+  <mat-form-field appearance="fill">
+    <mat-label>Confirmer le mot de passe</mat-label>
+    <input matInput formControlName="confirmMdp" type="password">
+  </mat-form-field>
+  @if(!passwordMatch){
+    <div class="error">
+    Confirmation non identique au mot de passe
+  </div>
+  }
+
+  <button mat-raised-button color="primary" type="submit">S’inscrire</button>
+</form>

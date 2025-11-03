@@ -1,0 +1,45 @@
+/* --- HEADER --- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #010052; /* Bleu */
+  color: white;
+  padding: 10px 20px;
+}
+
+.header .logo{
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 0 5px black;
+}
+.header .logo:hover{
+    cursor: pointer;
+    box-shadow: 0 0 15px white;
+}
+.header .logo img {
+  height: 80px;
+  width: 80px;
+}
+
+.header .title {
+  font-size: 46px;
+  font-weight: bold;
+  text-align: center;
+  flex: 1;
+}
+
+.header .logout a {
+  background-color: #dc2626; /* Rouge */
+  text-decoration: none;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.header .logout button:hover {
+  background-color: #b91c1c;
+}

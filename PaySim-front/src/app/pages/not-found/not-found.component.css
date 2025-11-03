@@ -1,0 +1,52 @@
+/* General reset */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* Container for 404 page */
+  .not-found-container {
+    text-align: center;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* Heading styles */
+  .not-found-container h1 {
+    font-size: 3rem;
+    color: #ff4d4d;
+  }
+  
+  /* Paragraph styles */
+  .not-found-container p {
+    font-size: 1.2rem;
+    margin: 10px 0 20px;
+    line-height: 1.5;
+  }
+  
+  /* Home button styles */
+  .home-button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    color: white;
+    background-color: green;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .home-button:hover {
+    background-color: darkgreen;
+  }
+  

@@ -1,0 +1,39 @@
+<div class="container">
+    <h1>Ajouter un lien projet</h1>
+    <p style="text-align: center;">
+      Dans cette section, tu peux ajouter les liens vers ton projet afin qu’il puisse consommer l’API PaySim 
+      pour réaliser des transactions sécurisées avec l’argent virtuel des clients (Visa ou Mobile Money).
+      Tu peux ajouter plusieurs URL en remplissant le formulaire ci-dessous.
+    </p>
+
+    <form class="formulaire" [formGroup]="projetFormGoup" (submit)="register()">
+      <label for="nom">Nom du projet :</label>
+      <input type="text" id="nom" required formControlName="nomProjet"
+      [style.border]="isFieldValid('nomProjet')?'2px red solid':''">
+      @if(isFieldValid('nomProjet')){
+        <p style="color: red; margin-top: -5px;">Le champ nom du projet est obligatoire</p>
+      }
+      <label for="description">Description :</label>
+      <textarea id="description" required formControlName="description"
+      [style.border]="isFieldValid('description')?'2px red solid':''"></textarea>
+      @if(isFieldValid('description')){
+        <p style="color: red; margin-top: -5px;">Le champ déscription est obligatoire</p>
+      }
+      <label for="lien">Lien du projet :</label>
+      <input type="url" id="lien" required formControlName="lien"
+      [style.border]="isFieldValid('lien')?'2px red solid':''">
+      @if(isFieldValid('lien')){
+        <p style="color: red; margin-top: -5px;">Le champ lien du projet est obligatoire</p>
+      }
+      @if(!store.loading()){
+        <button type="submit" class="btn" [disabled]="projetFormGoup.invalid" [style.background]="(projetFormGoup.invalid)?'rgb(43, 43, 43)':'rgb(2, 2, 139)'">
+        Ajouter
+      </button>
+      }@else {
+      <div style="display: flex; justify-content: center;">
+        <mat-spinner class="white-spinner" [diameter]="40" [strokeWidth]="5"></mat-spinner>
+      </div>
+      }
+      
+    </form>
+  </div>

@@ -1,0 +1,67 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #2c3e50, #3498db);
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+::ng-deep .white-spinner circle {
+  stroke: #010052 !important;
+}
+
+.welcome-container {
+  text-align: center;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  max-width: 600px;
+  width: 90%;
+}
+
+.logo {
+  width: 150px;
+  margin-bottom: 20px;
+}
+
+.welcome-message h1 {
+  font-size: 28px;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.welcome-message p {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #34495e;
+}
+
+.highlight {
+  color: #3498db;
+  font-weight: bold;
+}
+
+.btn-generate {
+  display: inline-block;
+  margin-top: 25px;
+  background: #27ae60;
+  color: white;
+  text-decoration: none;
+  padding: 14px 30px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: background 0.3s, transform 0.2s;
+  cursor: pointer;
+}
+
+.btn-generate:hover {
+  background: #219150;
+  transform: scale(1.05);
+}

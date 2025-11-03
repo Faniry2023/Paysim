@@ -1,0 +1,60 @@
+<div class="header">
+    <h1>Bienvenue sur la plateforme PaySim</h1>
+    <p>Vous trouverez ici toute la documentation pour utiliser l’API de PaySim.</p>
+</div>
+
+  <section>
+    <h2>1. Modèle de Carte Visa</h2>
+    <p>Le modèle <strong>TransCarte</strong> est utilisé pour effectuer un paiement.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Variable</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (model of modeles; track $index) {
+          <tr>
+            <td>{{model.variable}}</td>
+            <td>{{model.type}}</td>
+            <td>{{model.description}}</td>
+          </tr>          
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>2. Lien de l’API</h2>
+    <p><strong>Méthode :</strong> POST</p>
+    <p><strong>URL :</strong> <code>https://localhost:7239/transaction</code></p>
+  </section>
+
+  <section>
+    <h2>3. Types de retour</h2>
+    <ul>
+      @for (rtr of retourApi; track $index) {
+        <li>
+          <strong>{{rtr.key}}</strong><br>
+          Code : <code>{{rtr.code}}</code><br>
+          Nom : {{rtr.nom}}<br>
+          Titre : {{rtr.title}}<br>
+          Détail : {{rtr.detail}}
+        </li>        
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Statut Mobile Money</h2>
+    <p>
+      Les transactions via Mobile Money sont encore en cours de développement.  
+      Toutefois, la fonctionnalité de paiement par carte Visa est déjà disponible et pleinement fonctionnelle.
+    </p>
+  </section>
+
+  <footer>
+    <button onclick="window.print()">📄 Télécharger en PDF</button>
+  </footer>

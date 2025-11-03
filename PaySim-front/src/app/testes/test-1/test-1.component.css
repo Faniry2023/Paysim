@@ -1,0 +1,28 @@
+.password-bar {
+  display: flex;
+  height: 5px;
+  margin-bottom: 10px;
+  margin-top: 5px;
+}
+
+.bar {
+  flex: 1;
+  margin-right: 3px;
+  background-color: #ccc;
+  transition: all 0.5s ease;
+  opacity: 0.5;
+}
+
+.bar.active {
+  opacity: 1;
+}
+
+.bar.yellow.active { background-color: yellow; }
+.bar.green.active { background-color: green; }
+.bar.blue.active { background-color: blue; }
+
+.error {
+  color: red;
+  font-size: 12px;
+  margin-bottom: 10px;
+}

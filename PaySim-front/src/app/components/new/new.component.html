@@ -1,0 +1,25 @@
+<div class="welcome-container">
+    <!-- Logo / image -->
+    <img src="PaySim.png" alt="PaySim" class="logo">
+
+    <!-- Message d'accueil -->
+    <div class="welcome-message">
+      <h1>Bonjour <span class="highlight">{{utilisateurStore.utilisateur()?.nom}} {{utilisateurStore.utilisateur()?.prenom}}</span></h1>
+      <p>
+        Bienvenue dans <span class="highlight">PaySim</span>.<br>
+        Comme c’est votre première fois ici, cliquez sur le bouton ci-dessous pour générer votre carte Visa.
+      </p>
+    </div>
+    <div>
+      @if(utilisateurStore.loading() || carteStore.loading()){
+        <mat-spinner class="white-spinner" [diameter]="40" [strokeWidth]="10"></mat-spinner>
+      }@else {
+        Générer ma carte Visa
+      }
+    </div>
+    <!-- Bouton -->
+    @if(!utilisateurStore.loading() && !carteStore.loading()){
+      <a class="btn-generate" (click)="generateCarte()">Générer ma carte Visa</a>
+    }
+    
+  </div>

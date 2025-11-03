@@ -1,0 +1,52 @@
+ @if(!isloadin){
+<div class="container">
+ 
+  @if(!lastAlert){
+    <h1>Vos informations</h1>
+
+    <div class="infos">
+      <p><strong>Nom :</strong> {{utilisateur()?.nom}}</p>
+      <p><strong>Prénom :</strong> {{utilisateur()?.prenom}}</p>
+      <p><strong>ID Carte Visa :</strong>
+        @if(utilisateur()?.idCarte === null){
+          Vous n'avez pas encore une carte visa
+        }
+        @else {
+          {{utilisateur()?.idCarte}}
+        }
+      </p>
+      <p><strong>ID Mobile Money :</strong>
+         @if(utilisateur()?.idMobileMoney === null){
+          Vous n'avez pas encore un numéro mobile
+        }
+        @else {
+          {{utilisateur()?.idMobileMoney}}
+        }
+      </p>
+      <p><strong>Email :</strong> {{utilisateur()?.email}}</p>
+    </div>
+
+    
+      <div class="alerte">
+      ⚠️ Attention : cette action va <strong>supprimer toutes vos données</strong> sur la plateforme :  
+      votre carte Visa, votre compte Mobile Money et vos projets liés.  
+      Après cela, vous serez comme si vous n’aviez jamais utilisé PaySim.
+    </div>
+    }
+    @if(lastAlert){
+      <div class="alerte" style="border: 2px red solid;">
+      ⚠️ action irreversible ⚠️: <strong>supprimer définitivement mon compte</strong> veux dire que tu 
+      accepte d'éffacer totalement votre compte, carte visa, mobile money, tout votre projet.
+      Si tu est vraiment sur clique sur le boutton.
+    </div>
+    }
+
+    @if(!lastAlert){
+      <button class="btn-danger" (click)="supprimerBtn()">Supprimer définitivement mon compte</button>
+    }
+    @if(lastAlert){
+      <button class="btn-fast-danger" (click)="openDialgDelte()">J'en suis sûr de supprimer mon compte</button>
+    }
+  
+</div>
+}@else {<mat-spinner class="white-spinner" [diameter]="100" [strokeWidth]="10"></mat-spinner>}

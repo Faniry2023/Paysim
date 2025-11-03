@@ -1,0 +1,28 @@
+<div class="container">
+    <h1>Liste des projets enregistrés</h1>
+    <h3 style="color: rgb(119, 119, 0); text-align: center;">⚠️Ne partager pas votre clé d'api⚠️</h3>
+    <input type="text" placeholder="rechercher..." (input)="recherche.set($any($event.target).value)">
+    <div class="ligne"></div>
+    @defer (when store.loading()) {
+      <div style="width: 100%;">
+    @for (pro of projets; track $index) {
+      <div class="projet">
+      <h3>{{pro.nomProjet}}</h3>
+      <p>{{pro.description}}</p>
+      <p><strong>Votre clé d'api : </strong> <span class="api"> {{pro.cleApi}}</span></p>
+      <p><strong>Lien : </strong> {{pro.lien}} </p> <a href="{{pro.lien}}" class="btn-link" target="_blank">Visiter le projet</a>
+      <div class="actions">
+        <a href="modifier.html" class="btn-modifier">Modifier</a>
+        <button class="btn-supprimer" [disabled]="store.loading()" (click)="supprimer(pro.id, pro.nomProjet)" >Supprimer</button>
+      </div>
+    </div>
+    }
+    </div>
+    }@placeholder {<mat-spinner class="white-spinner" [diameter]="100" [strokeWidth]="10"></mat-spinner>}
+    @if(projets.length <= 0){
+      <h3>Aucun projet enregistré</h3>
+    }
+    @if(projets.length <= 0 && !(projets.length <= 0)){
+      <h3>Aucun projet trouvée</h3>
+    }
+  </div>

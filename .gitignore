@@ -1,0 +1,19 @@
+# Node dependencies
+PaySim-front/node_modules/
+PaySim-front/src/ssl/
+
+# Build output
+dist/
+out-tsc/
+.tmp/
+temp/
+*.log
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+
+PaySim/PaySim/bin/

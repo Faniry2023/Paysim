@@ -1,0 +1,8 @@
+<div>
+    <input [(ngModel)]="user" placeholder="nom">
+    <input [(ngModel)]="message" placeholder="ecrire un message...">
+    <button (click)="sendMessage()">Envoyer</button>
+</div>
+<div *ngFor="let m of messages">
+    <strong>{{m.user}} : </strong> {{m.message}}
+</div>

@@ -1,0 +1,52 @@
+
+ <div class="carte-container">
+  @defer(when (!store.loading() && !pageStore.loading())){
+<div class="carte">
+      <div class="carte-header">
+        <span class="logo">VISA</span>
+      </div>
+
+      <div class="carte-body">
+        <div class="carte-numero">{{carte()?.numCarte}}</div>
+        <div class="carte-info">
+          <div>
+            <span class="label">Nom</span>
+            <span class="value">{{carte()?.nom}}</span>
+          </div>
+          <div>
+            <span class="label">Prénom</span>
+            <span class="value">{{carte()?.prenom}}</span>
+          </div>
+        </div>
+        <div class="carte-footer">
+          <div>
+            <span class="label">Expiration : </span>
+            <span class="value">{{carte()?.dateExpire}}</span>
+          </div>
+          <div>
+            <span class="label">Cryptogramme : </span>
+            <span class="value">{{carte()?.cryptogramme}}</span>
+          </div>
+          <div>
+            <span class="label">Montant : </span>
+            <span class="value">{{montant()}} Ar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  }@placeholder {
+    <mat-spinner class="white-spinner" [diameter]="100" [strokeWidth]="10"></mat-spinner>
+  }
+    @if(!store.carte()?.isDateExpire){
+      <!-- Section dépôt -->
+      <div class="depot-section">
+        <label for="montant">Entrer un montant à déposer :</label>
+        <input type="number" #montantDepot id="montant" name="montant" placeholder="Ex: 50000" value="{{initial}}">
+        @if(!store.loading()){<button (click)="depot(montantDepot.value)" class="btn-depot">Déposer</button>}
+      </div>
+    }
+    <!-- Bouton Réactivation -->
+    @else{
+      @if(!store.loading()){<a class="btn-reactiver" (click)="reactiveCarte()">Réactiver ma carte</a>}
+    }
+  </div>
